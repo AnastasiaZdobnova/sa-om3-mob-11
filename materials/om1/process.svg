@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="860" viewBox="0 0 1100 860"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="black"/></marker></defs><rect width="1100" height="860" fill="white"/><g font-family="Arial, sans-serif" fill="black">
+<rect x="310" y="25" width="480" height="50" rx="25" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="550" y="50" font-size="26" text-anchor="middle" dominant-baseline="middle"><tspan x="550" dy="0">Начало поездки</tspan></text>
+<rect x="310" y="110" width="480" height="80" rx="8" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="550" y="134.14" font-size="26" text-anchor="middle" dominant-baseline="middle"><tspan x="550" dy="0">Проверить аккаунт, регион</tspan><tspan x="550" dy="31.72">и срок действия подписки</tspan></text>
+<path d="M550 225 L700 280 L550 335 L400 280 Z" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="550" y="266.58" font-size="22" text-anchor="middle" dominant-baseline="middle"><tspan x="550" dy="0">Аккаунт</tspan><tspan x="550" dy="26.84">заблокирован?</tspan></text>
+<rect x="830" y="240" width="250" height="80" rx="25" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="955" y="265.36" font-size="24" text-anchor="middle" dominant-baseline="middle"><tspan x="955" dy="0">Поездка</tspan><tspan x="955" dy="29.28">недоступна</tspan></text>
+<path d="M550 365 L700 420 L550 475 L400 420 Z" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="550" y="406.58" font-size="22" text-anchor="middle" dominant-baseline="middle"><tspan x="550" dy="0">Подписка</tspan><tspan x="550" dy="26.84">применима?</tspan></text>
+<rect x="20" y="380" width="230" height="90" rx="8" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="135" y="410.97" font-size="23" text-anchor="middle" dominant-baseline="middle"><tspan x="135" dy="0">Обычный тариф</tspan><tspan x="135" dy="28.06">Показать причину</tspan></text>
+<rect x="310" y="510" width="480" height="70" rx="8" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="550" y="545" font-size="26" text-anchor="middle" dominant-baseline="middle"><tspan x="550" dy="0">Начать поездку бесплатно</tspan></text>
+<rect x="310" y="625" width="480" height="90" rx="8" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="550" y="654.14" font-size="26" text-anchor="middle" dominant-baseline="middle"><tspan x="550" dy="0">При завершении списать минуты</tspan><tspan x="550" dy="31.72">из пакета и рассчитать доплату</tspan></text>
+<rect x="310" y="760" width="480" height="70" rx="20" fill="white" stroke="black" stroke-width="2.5"/>
+<text x="550" y="780.36" font-size="24" text-anchor="middle" dominant-baseline="middle"><tspan x="550" dy="0">Показать итог в истории поездок</tspan><tspan x="550" dy="29.28">и остаток минут</tspan></text>
+<path d="M550 75 L550 110" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M550 190 L550 225" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M700 280 L830 280" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="765" y="255" font-size="22" text-anchor="middle" dominant-baseline="middle"><tspan x="765" dy="0">Да</tspan></text>
+<path d="M550 335 L550 365" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="585" y="350" font-size="22" text-anchor="middle" dominant-baseline="middle"><tspan x="585" dy="0">Нет</tspan></text>
+<path d="M400 420 L250 420" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="325" y="395" font-size="22" text-anchor="middle" dominant-baseline="middle"><tspan x="325" dy="0">Нет</tspan></text>
+<path d="M550 475 L550 510" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="580" y="492" font-size="22" text-anchor="middle" dominant-baseline="middle"><tspan x="580" dy="0">Да</tspan></text>
+<path d="M550 580 L550 625" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M550 715 L550 760" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M135 470 L135 795 L310 795" fill="none" stroke="black" stroke-width="2.5" marker-end="url(#arrow)"/>
+</g></svg>
