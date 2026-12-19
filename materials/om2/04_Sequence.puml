@@ -1,0 +1,41 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam monochrome true
+hide footbox
+participant "Мобильное\nприложение" as APP
+participant "Сервер\nсервиса" as API
+database "База\nсервиса" as DB
+participant "Платежная\nсистема" as PAY
+
+APP -> API : Завершить поездку (sync)\ntrip_id, авторизованный аккаунт
+API -> DB : Начать транзакцию (sync)\nзафиксировать поездку и остаток\nот параллельного изменения
+DB --> API : Расчет и статус или\nдлительность, тариф, остаток
+alt Расчет уже существует
+  API -> DB : Завершить транзакцию (sync)
+  API --> APP : Сохраненная разбивка и статус (sync)
+else Первый расчет
+  API -> API : Рассчитать минуты и доплату
+  API -> DB : Сохранить расчет и новый остаток (sync)\nзакрыть поездку, при доплате создать PENDING
+  DB --> API : Транзакция завершена, payment_id (если есть)
+  opt Есть доплата
+    API -> PAY : Списать (sync)\npayment_id, сумма, токен
+    alt Платеж подтвержден
+      PAY --> API : SUCCESS, provider_ref
+    else Платеж отклонен
+      PAY --> API : DECLINED, код причины
+    else Ответ не получен за 3 с
+      note over API : Статус остается PENDING
+    end
+    API -> DB : Сохранить статус и реквизиты ответа (sync)
+  end
+  API --> APP : Разбивка, остаток, статус доплаты (sync)
+end
+opt Платеж PENDING. Пакетная сверка каждые 5 минут
+  API -> PAY : Запросить статус (sync), payment_id
+  PAY --> API : Статус, provider_ref или код причины
+  API -> DB : Записать итог при подтверждении (sync)
+end
+@enduml

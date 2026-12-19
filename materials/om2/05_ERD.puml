@@ -1,0 +1,71 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam monochrome true
+skinparam shadowing false
+skinparam linetype polyline
+top to bottom direction
+entity "Аккаунт" as account {
+  * account_id : UUID <<PK>>
+  --
+  * status : VARCHAR
+  * payment_profile_ref : VARCHAR
+}
+entity "Подписка" as sub {
+  * subscription_id : UUID <<PK>>
+  --
+  * account_id : UUID <<FK>>
+  * status : VARCHAR
+  * started_at, expires_at : TIMESTAMP
+  * total_min, balance_min : INT
+  paused_at, paused_until : TIMESTAMP
+}
+entity "Поездка" as trip {
+  * trip_id : UUID <<PK>>
+  --
+  * account_id : UUID <<FK>>
+  subscription_id : UUID <<FK>>
+  * region_code, tariff_version : VARCHAR
+  * started_at : TIMESTAMP
+  ended_at : TIMESTAMP
+  * status : VARCHAR
+}
+entity "Расчет поездки" as calc {
+  * trip_id : UUID <<PK, FK>>
+  --
+  * duration_min : INT
+  * package_min, extra_min : INT
+  balance_after_min : INT
+  * amount_kop : BIGINT
+  * calculated_at : TIMESTAMP
+}
+entity "Платеж по поездке" as pay {
+  * payment_id : UUID <<PK>>
+  --
+  * trip_id : UUID <<FK, UNIQUE>>
+  * amount_kop : BIGINT
+  * status : VARCHAR
+  * created_at : TIMESTAMP
+  provider_ref, reason_code : VARCHAR
+  next_check_at : TIMESTAMP
+}
+entity "Обращение" as cases {
+  * case_id : UUID <<PK>>
+  --
+  * subscription_id : UUID <<FK>>
+  trip_id : UUID <<FK>>
+  * kind, status, queue : VARCHAR
+  * created_at, due_at : TIMESTAMP
+  decision_code, resolved_by_ref : VARCHAR
+  resolved_at : TIMESTAMP
+}
+account ||--o{ sub
+account ||--o{ trip
+sub |o--o{ trip
+trip ||--o| calc
+calc ||--o| pay
+sub ||--o{ cases
+trip |o--o{ cases
+@enduml
